@@ -217,9 +217,12 @@ def notify_via_bridge(text: str) -> None:
 
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=fm_telegram.DEFAULT_CONFIG)
-    parser.add_argument("--state-dir", type=Path, default=fm_telegram.DEFAULT_STATE)
-    parser.add_argument("command", choices=("check", "weekly"))
+    parser.add_argument("--config", type=Path, default=fm_telegram.DEFAULT_CONFIG,
+                        help="fm-telegram config file (default: %(default)s)")
+    parser.add_argument("--state-dir", type=Path, default=fm_telegram.DEFAULT_STATE,
+                        help="watcher state directory (default: %(default)s)")
+    parser.add_argument("command", choices=("check", "weekly"),
+                        help="check: report new GitHub activity; weekly: send the weekly summary")
     args = parser.parse_args(argv)
     log = logging.getLogger("oss-watch")
     try:

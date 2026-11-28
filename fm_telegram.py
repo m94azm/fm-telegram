@@ -2939,12 +2939,15 @@ class Setup:
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path,
-                        default=_path(os.environ.get("FM_TELEGRAM_CONFIG")) or DEFAULT_CONFIG)
-    parser.add_argument("--home", type=Path, default=_path(os.environ.get("FM_HOME")))
+                        default=_path(os.environ.get("FM_TELEGRAM_CONFIG")) or DEFAULT_CONFIG,
+                        help="config file (FM_TELEGRAM_CONFIG; default: %(default)s)")
+    parser.add_argument("--home", type=Path, default=_path(os.environ.get("FM_HOME")),
+                        help="Firstmate home (FM_HOME; default: firstmate_home in the config)")
     parser.add_argument("--state-dir", type=Path,
-                        default=_path(os.environ.get("FM_TELEGRAM_STATE_DIR")) or DEFAULT_STATE)
+                        default=_path(os.environ.get("FM_TELEGRAM_STATE_DIR")) or DEFAULT_STATE,
+                        help="state directory (FM_TELEGRAM_STATE_DIR; default: %(default)s)")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("run")
+    sub.add_parser("run", help="poll Telegram and relay messages to the Firstmate inbox")
     notify = sub.add_parser("notify", help="send a redacted captain-facing notification")
     notify.add_argument("text", nargs="?", help="notification text, or - to read stdin")
     notify.add_argument("--choice", action="append", default=[], metavar="QUESTION:OPTION=LABEL",
